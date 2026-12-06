@@ -1,0 +1,11 @@
+line,no,seccode,time_ns,outcome,quote_state,spread_ticks,queue_imbalance,ofi_bid,ofi_ask,elapsed_ns,previous_state,time_regression,input_break,confirmed_end,depth_sampled
+3,1,SBER,36000000000000,pass,one_sided,,,,,,,0,0,0,1
+4,2,SBER,36000001000000,pass,open,10,0.333333333,,,1000000,one_sided,0,0,0,1
+5,3,SBER,36000002000000,pass,crossed,-10,,,,1000000,open,0,0,0,1
+6,4,SBER,36000002000000,pass,crossed,-10,,,,0,crossed,0,0,0,1
+7,5,SBER,36000002000000,pass,open,10,0.666666667,,,0,crossed,0,0,0,1
+8,6,SBER,36000003000000,repair,one_sided,,,,,,,0,0,0,1
+9,7,SBER,36000004000000,quarantine,one_sided,,,,,,,0,0,0,1
+10,8,SBER,36000005000000,reject,one_sided,,,,,,,0,0,0,1
+11,9,SBER,36000006000000,pass,empty,,,,,,,0,0,0,1
+13,11,GAZP,36000008000000,pass,one_sided,,,,,,,0,0,0,1

@@ -1,0 +1,647 @@
+{
+  ".DS_Store": [
+    "file",
+    "4498fc35ec0a301411fe2bb8ac330ec41bfb05d3db5cd6495f8c5e6fad90385c",
+    420
+  ],
+  ".git": [
+    "dir",
+    493
+  ],
+  ".git/HEAD": [
+    "file",
+    "28d25bf82af4c0e2b72f50959b2beb859e3e60b9630a5e8c603dad4ddb2b6e80",
+    420
+  ],
+  ".git/config": [
+    "file",
+    "4e4c07b03f0eb58bb0baead79b4a214be1b0b1c45a84a1b5b5e044f168ab5131",
+    420
+  ],
+  ".git/description": [
+    "file",
+    "85ab6c163d43a17ea9cf7788308bca1466f1b0a8d1cc92e26e9bf63da4062aee",
+    420
+  ],
+  ".git/hooks": [
+    "dir",
+    493
+  ],
+  ".git/hooks/applypatch-msg.sample": [
+    "file",
+    "0223497a0b8b033aa58a3a521b8629869386cf7ab0e2f101963d328aa62193f7",
+    493
+  ],
+  ".git/hooks/commit-msg.sample": [
+    "file",
+    "efc1401b0e99d1ff51494d154d98b46c1e99059bcd8bf9f73cecde19fd3eb23b",
+    493
+  ],
+  ".git/hooks/fsmonitor-watchman.sample": [
+    "file",
+    "9159720099ad5595b8e66645cbfd47763c1e920f46e0b50ae75e642bbec57ef0",
+    493
+  ],
+  ".git/hooks/post-update.sample": [
+    "file",
+    "81765af2daef323061dcbc5e61fc16481cb74b3bac9ad8a174b186523586f6c5",
+    493
+  ],
+  ".git/hooks/pre-applypatch.sample": [
+    "file",
+    "e15c5b469ea3e0a695bea6f2c82bcf8e62821074939ddd85b77e0007ff165475",
+    493
+  ],
+  ".git/hooks/pre-commit.sample": [
+    "file",
+    "57185b7b9f05239d7ab52db045f5b89eb31348d7b2177eab214f5eb872e1971b",
+    493
+  ],
+  ".git/hooks/pre-merge-commit.sample": [
+    "file",
+    "d3825a70337940ebbd0a5c072984e13245920cdf8898bd225c8d27a6dfc9cb53",
+    493
+  ],
+  ".git/hooks/pre-push.sample": [
+    "file",
+    "ecce9c7e04d3f5dd9d8ada81753dd1d549a9634b26770042b58dda00217d086a",
+    493
+  ],
+  ".git/hooks/pre-rebase.sample": [
+    "file",
+    "4febce867790052338076f4e66cc47efb14879d18097d1d61c8261859eaaa7b3",
+    493
+  ],
+  ".git/hooks/pre-receive.sample": [
+    "file",
+    "a4c3d2b9c7bb3fd8d1441c31bd4ee71a595d66b44fcf49ddb310252320169989",
+    493
+  ],
+  ".git/hooks/prepare-commit-msg.sample": [
+    "file",
+    "e9ddcaa4189fddd25ed97fc8c789eca7b6ca16390b2392ae3276f0c8e1aa4619",
+    493
+  ],
+  ".git/hooks/push-to-checkout.sample": [
+    "file",
+    "a53d0741798b287c6dd7afa64aee473f305e65d3f49463bb9d7408ec3b12bf5f",
+    493
+  ],
+  ".git/hooks/sendemail-validate.sample": [
+    "file",
+    "44ebfc923dc5466bc009602f0ecf067b9c65459abfe8868ddc49b78e6ced7a92",
+    493
+  ],
+  ".git/hooks/update.sample": [
+    "file",
+    "8d5f2fa83e103cf08b57eaa67521df9194f45cbdbcb37da52ad586097a14d106",
+    493
+  ],
+  ".git/index": [
+    "file",
+    "cb799edfccd6780c179c67d31eaa3b5f74a84be4487b1825088bf4ecd2a8dc7a",
+    420
+  ],
+  ".git/info": [
+    "dir",
+    493
+  ],
+  ".git/info/exclude": [
+    "file",
+    "6671fe83b7a07c8932ee89164d1f2793b2318058eb8b98dc5c06ee0a5a3b0ec1",
+    420
+  ],
+  ".git/logs": [
+    "dir",
+    493
+  ],
+  ".git/logs/HEAD": [
+    "file",
+    "d154b5d436637b5a88251d9be7b73eb88c8bdc4973ed0e2b6d8aded3cd6adf2a",
+    420
+  ],
+  ".git/logs/refs": [
+    "dir",
+    493
+  ],
+  ".git/logs/refs/heads": [
+    "dir",
+    493
+  ],
+  ".git/logs/refs/heads/main": [
+    "file",
+    "d154b5d436637b5a88251d9be7b73eb88c8bdc4973ed0e2b6d8aded3cd6adf2a",
+    420
+  ],
+  ".git/logs/refs/remotes": [
+    "dir",
+    493
+  ],
+  ".git/logs/refs/remotes/origin": [
+    "dir",
+    493
+  ],
+  ".git/logs/refs/remotes/origin/HEAD": [
+    "file",
+    "d154b5d436637b5a88251d9be7b73eb88c8bdc4973ed0e2b6d8aded3cd6adf2a",
+    420
+  ],
+  ".git/objects": [
+    "dir",
+    493
+  ],
+  ".git/objects/info": [
+    "dir",
+    493
+  ],
+  ".git/objects/pack": [
+    "dir",
+    493
+  ],
+  ".git/objects/pack/pack-9718ea50456cc77164c51e662f316780c97ec2d5.idx": [
+    "file",
+    "d66b523988e938c04d50c230168f13ad4a209d73e5d8169c59bb7161ed1473a6",
+    292
+  ],
+  ".git/objects/pack/pack-9718ea50456cc77164c51e662f316780c97ec2d5.pack": [
+    "file",
+    "710f3d5fcafa560ef60f1b2a9cf6e15309c8bb8bdc54f93401c9a5973af0d19b",
+    292
+  ],
+  ".git/objects/pack/pack-9718ea50456cc77164c51e662f316780c97ec2d5.rev": [
+    "file",
+    "db7f1f24347daa23e83c9bd11b4618822b2eeef3633651d7488f6c5c199829dc",
+    292
+  ],
+  ".git/packed-refs": [
+    "file",
+    "0e0d9d43233de9e02b7fb2cb5b569a43795e7df4f288f8683cfe082268f5ecaa",
+    420
+  ],
+  ".git/refs": [
+    "dir",
+    493
+  ],
+  ".git/refs/codex": [
+    "dir",
+    493
+  ],
+  ".git/refs/codex/turn-diffs": [
+    "dir",
+    493
+  ],
+  ".git/refs/codex/turn-diffs/captures": [
+    "dir",
+    493
+  ],
+  ".git/refs/codex/turn-diffs/captures/1796565024638": [
+    "dir",
+    493
+  ],
+  ".git/refs/codex/turn-diffs/captures/1796565024638/6dc930d9-4c8f-4efb-b9bb-0df769604f06": [
+    "dir",
+    493
+  ],
+  ".git/refs/codex/turn-diffs/captures/1796565024638/6dc930d9-4c8f-4efb-b9bb-0df769604f06/base": [
+    "file",
+    "1a2a8746695a14d0169a50a17851f30c87f252fcee861be484dc337c0eab6043",
+    420
+  ],
+  ".git/refs/codex/turn-diffs/checkpoints": [
+    "dir",
+    493
+  ],
+  ".git/refs/codex/turn-diffs/checkpoints/5076fe9d84c1f718076727a53e5585b8": [
+    "dir",
+    493
+  ],
+  ".git/refs/codex/turn-diffs/checkpoints/5076fe9d84c1f718076727a53e5585b8/8b8da6070cb3aff109b1bc3e9b9a3c0d": [
+    "dir",
+    493
+  ],
+  ".git/refs/codex/turn-diffs/checkpoints/5076fe9d84c1f718076727a53e5585b8/8b8da6070cb3aff109b1bc3e9b9a3c0d/1796563662174": [
+    "dir",
+    493
+  ],
+  ".git/refs/codex/turn-diffs/checkpoints/5076fe9d84c1f718076727a53e5585b8/8b8da6070cb3aff109b1bc3e9b9a3c0d/1796563662174/6104e732-19ea-4059-b4b5-6d79aa57d6e5": [
+    "file",
+    "1a2a8746695a14d0169a50a17851f30c87f252fcee861be484dc337c0eab6043",
+    420
+  ],
+  ".git/refs/heads": [
+    "dir",
+    493
+  ],
+  ".git/refs/heads/main": [
+    "file",
+    "f8cde0d35f7c9b5733a26d47e3f3df2f631aa221209f2fe86b850da25dbfb500",
+    420
+  ],
+  ".git/refs/remotes": [
+    "dir",
+    493
+  ],
+  ".git/refs/remotes/origin": [
+    "dir",
+    493
+  ],
+  ".git/refs/remotes/origin/HEAD": [
+    "file",
+    "2bb6a24aa0fc6c484100f5d51a29bbad841cd2c755f5d93faa204e5dbb4eb2b4",
+    420
+  ],
+  ".git/refs/tags": [
+    "dir",
+    493
+  ],
+  ".gitattributes": [
+    "file",
+    "f7bc4aa245398ffee7ec6e912d340fe3ecdc7a337f5a2125f43968aa1a287603",
+    420
+  ],
+  ".github": [
+    "dir",
+    493
+  ],
+  ".github/workflows": [
+    "dir",
+    493
+  ],
+  ".github/workflows/ci.yml": [
+    "file",
+    "e597480cef92baffd49bf3a00cf6c167b166212834b30c84414f9ec858aa99e3",
+    420
+  ],
+  ".github/workflows/docs.yml": [
+    "file",
+    "bf0c3ef2d30350e94f7b2fd3dee04d456ef84f1c84d3cb7601c0fa4cb1a3e21e",
+    420
+  ],
+  ".gitignore": [
+    "file",
+    "5fe6f7e241e8011eaa08d863560320abdb66451a0134f1af850b8f290be9013b",
+    420
+  ],
+  "AGENTS.md": [
+    "file",
+    "ad2040dbc8a5e4d9309141bd004aa2cc21ff0c6c7d1e2cdcd88092c7f54d5c17",
+    420
+  ],
+  "CLAUDE.md": [
+    "file",
+    "336cc4fbf19beaada7ccf9986414fa91851a8d7a07dfb3ccbe800a69eed0ab49",
+    420
+  ],
+  "CMakeLists.txt": [
+    "file",
+    "68390d201bbfecd95bda28c49d6ed33322e000fcbb1deb69c3f7656125a264f2",
+    420
+  ],
+  "Doxyfile": [
+    "file",
+    "9ddb63867f73f7aae392634abb87fc1af8007aa2286224499e5a1d655c0c8d56",
+    420
+  ],
+  "README.md": [
+    "file",
+    "007b9984e60ea16354bdf7ae4250742d317811097912b7f89e2efb32b07ddbfd",
+    420
+  ],
+  "app": [
+    "dir",
+    493
+  ],
+  "app/boundaries.cpp": [
+    "file",
+    "e49a76f80532a2b13437066666a678595245e3d7bbbd7b3cf8f1136253931b8a",
+    420
+  ],
+  "app/boundaries.hpp": [
+    "file",
+    "2480c92c17842381109e02be8f606d6ea1990bc5e10d802756197dc6f5ffa7fd",
+    420
+  ],
+  "app/input_manifest.cpp": [
+    "file",
+    "ac8dd8ed2ee44b8946f35edfdeced44fd3261faa7cb6960549ac4cdd20dffa3b",
+    420
+  ],
+  "app/input_manifest.hpp": [
+    "file",
+    "345d09eed618dbc5da795c53c692809b20db8013fbccae7ad0ab3f2be96a280a",
+    420
+  ],
+  "app/input_stream.hpp": [
+    "file",
+    "01d39a1f19375aa88ee4150d2c66674272e2bf062a84f86545f9ba1cca12f441",
+    420
+  ],
+  "app/main.cpp": [
+    "file",
+    "9d0f78e635cd4f52c50b2ab27b7c331ef262f66ecddd77a5f738ea318dd4e7d8",
+    420
+  ],
+  "app/report.cpp": [
+    "file",
+    "bb59e0b9f7e2e21f5f1840abd205687420c879fb38f3aa3e86cc19e2ed5cbb97",
+    420
+  ],
+  "app/report.hpp": [
+    "file",
+    "1bd09b44d0fe96ea94e5b4434d64c2237707f563030944d54ee4fe36ddfdc3ac",
+    420
+  ],
+  "bench": [
+    "dir",
+    493
+  ],
+  "bench/CMakeLists.txt": [
+    "file",
+    "4c49aa4bccdc24add66f8a54bb597d45ceee9834ee819b7455e04c0f94ce43e7",
+    420
+  ],
+  "bench/bench_order_book.cpp": [
+    "file",
+    "1631bf0fa55ba533a7a36ea7826ae32f6fbe8737ee2fd56db127e45dbebe30d6",
+    420
+  ],
+  "docs": [
+    "dir",
+    493
+  ],
+  "docs/.DS_Store": [
+    "file",
+    "c9f14843f711133d5464cfa4f055ad62240171af96b21d658cdce033ffa8ba96",
+    420
+  ],
+  "docs/adr": [
+    "dir",
+    493
+  ],
+  "docs/adr/0001-price-level-storage.md": [
+    "file",
+    "f4f104ede89691158d54f18c28696ed40e8153db674b98295c43806d1027ab81",
+    420
+  ],
+  "docs/benchmarks": [
+    "dir",
+    493
+  ],
+  "docs/benchmarks/apple-m5-pro-2026-12-03.json": [
+    "file",
+    "698356a2508bcabe3559ee20d68f9a501c37914cb316ac792278acf8f549d784",
+    420
+  ],
+  "docs/data": [
+    "dir",
+    493
+  ],
+  "docs/data/README.md": [
+    "file",
+    "926b58627a40515609c2beda0c88823ea9ef28efff06e609c3ed8ee356414f79",
+    420
+  ],
+  "docs/data/SBER-2014-09-01.manifest": [
+    "file",
+    "588ae21402b5598194ed8a17fee84bd6af83455408f23d642b81b9bbf41a6d0a",
+    420
+  ],
+  "docs/data/instruments.csv": [
+    "file",
+    "0af10d19ba567fd1ed2143f580147b944ee531eab2c813dbc7481144a6a1c77f",
+    420
+  ],
+  "docs/data/reference.json": [
+    "file",
+    "6387df36b27b417717c71a5c6e83f0d0d37c01d57316b19e871e5ea292ae4630",
+    420
+  ],
+  "docs/data/verified-day.json": [
+    "file",
+    "c91d3bf8cfd01b16be1e7a744bb5758eba5f478ec6b07392c9f0cee04d26807e",
+    420
+  ],
+  "docs/data/verified-top-of-book.json": [
+    "file",
+    "df52ebe0a644381a73d197f576b9818f4b4679cab6bf8368e4caf77159fe3e61",
+    420
+  ],
+  "docs/design.md": [
+    "file",
+    "e11d66d12f29b0ac4ef16eaecb0005e8d8bd3d849cc2925cf08a8c45319ec632",
+    420
+  ],
+  "docs/performance": [
+    "dir",
+    493
+  ],
+  "docs/performance/sber-macos-1.1.json": [
+    "file",
+    "19e990f004ce26a3e2206c1a23c6b7bfff6d85e226a337acee5c1489f43d1ccb",
+    420
+  ],
+  "docs/performance/sber-macos.json": [
+    "file",
+    "1d6aba4881a6bba2923882d089f5c01efd07dc6e62df07c8246c4968d739b053",
+    420
+  ],
+  "docs/portability.md": [
+    "file",
+    "8034eb2190e22ce2ef3122bc8845c2b707daf4e50883cf184323c9f8844e9f22",
+    420
+  ],
+  "docs/requirements.md": [
+    "file",
+    "06b820271a74454fefb0057d7fd968f0826046edd6872d2034b490ad62cc861a",
+    420
+  ],
+  "docs/technical-report.md": [
+    "file",
+    "fba6ce0deaba889b185c0bc736653611547c0b514fb3692d648ccb6a86be8682",
+    420
+  ],
+  "docs/technical-report.pdf": [
+    "file",
+    "6a8ea43f8da9ae2a9cfb74a0b4fbf5a54ed6a8a7f75795451f9afb794d32d13c",
+    420
+  ],
+  "docs/trade-audit.md": [
+    "file",
+    "8e5fdb5917057f9c0f30732a411e395738958c4c3e1b759f33a1c26e7c001b1f",
+    420
+  ],
+  "include": [
+    "dir",
+    493
+  ],
+  "include/olv": [
+    "dir",
+    493
+  ],
+  "include/olv/normalize.hpp": [
+    "file",
+    "bae968c61af298bb481644bdd99ed9dfd3e2413d424cb9e7ab1509774b09c4e0",
+    420
+  ],
+  "include/olv/order_book.hpp": [
+    "file",
+    "722d2a6900c3f34fcf3a77ac75015353859948b20dbc3be96f9a2a86dc622353",
+    420
+  ],
+  "include/olv/orderlog_csv.hpp": [
+    "file",
+    "35b5d6de5c6d7f9787f52187e4e97b89346669fed0fd28e0363c6e07f2bfafd0",
+    420
+  ],
+  "include/olv/price_levels.hpp": [
+    "file",
+    "0969a45840b8bd8564b5748d0f72751f2a3d070846807de60077ac85c2515043",
+    420
+  ],
+  "include/olv/quality.hpp": [
+    "file",
+    "9a0af43d8cf8f549df11f7080db32056f735b9af1935c84c222ceb1c3e323b13",
+    420
+  ],
+  "include/olv/types.hpp": [
+    "file",
+    "f8c87ea0270fccd9c7761a3889335934d0970d2dbbe0a7cb44a3ccff977753d2",
+    420
+  ],
+  "scripts": [
+    "dir",
+    493
+  ],
+  "scripts/benchmark_replay.py": [
+    "file",
+    "be50b6041221dc8ef01138f83a0d88b79b79d012c3414daa28c6210671fc1e48",
+    420
+  ],
+  "scripts/make_input_manifest.py": [
+    "file",
+    "48feab9310bc112512013e4ee4778dcdb76ae1551df322a2701e026772245ee2",
+    420
+  ],
+  "scripts/prepare_reference_day.py": [
+    "file",
+    "465d1292f0c90239b8c06c8b04a2c26ee9d6451ea7294e3ba4ae70b03ec9c274",
+    420
+  ],
+  "scripts/validate_day.py": [
+    "file",
+    "9719b28acfb91c869a919092ccde682874655cefebe76c6fb9df033ea88ac10f",
+    420
+  ],
+  "scripts/verify_example.py": [
+    "file",
+    "64458bae9afafe2d83a93ff1bccadd9548defae0ef383224483be5447b3e1fdb",
+    420
+  ],
+  "scripts/verify_reference_day.py": [
+    "file",
+    "d2b6005f4cdf1ce799e1f1194c71fb4cc21ae8f350c8fedff92b58e2816f6ec0",
+    420
+  ],
+  "scripts/verify_top_of_book.py": [
+    "file",
+    "266817ab342dd96c6efcb336d806136df1070a64cab01a036ed865549b8293ce",
+    420
+  ],
+  "scripts/verify_trades.py": [
+    "file",
+    "c6417ab086242e7c2c2a82b3bce4d779be38b4349ce19e3e52668797d620a633",
+    420
+  ],
+  "src": [
+    "dir",
+    493
+  ],
+  "src/normalize.cpp": [
+    "file",
+    "100c1b09b08c138a6b07fa46784f1d3bdf2c0d04fa76c558019d5fea5a4cb49b",
+    420
+  ],
+  "src/order_book.cpp": [
+    "file",
+    "2618116ebbe9997c8cd39a8798ea6e15bfceaa6c530f6d9e5bbeb86209cc6152",
+    420
+  ],
+  "src/orderlog_csv.cpp": [
+    "file",
+    "806a81aec2e30c856ea32642e55e8c9d9c8aa066ea66833db1a622a3180878b3",
+    420
+  ],
+  "src/price_levels.cpp": [
+    "file",
+    "7cb7f39317f807fcaa7a3b08e234b796911168193b5d66138dd1793cfd35894a",
+    420
+  ],
+  "tests": [
+    "dir",
+    493
+  ],
+  "tests/CMakeLists.txt": [
+    "file",
+    "d37402e4e02cac41aec282f63b133940259c835dda34e4b55d0354ed5cef0baf",
+    420
+  ],
+  "tests/check_cli.py": [
+    "file",
+    "fda9c4ba67fd1ceaa09f556521dfbe1b89ed1279eec68af827ae4c6bfe1eb290",
+    420
+  ],
+  "tests/check_input_manifest.py": [
+    "file",
+    "09cfd178bdb86d4426870ec766b799e8c04a1fb6d40a48e81682773054ac2d06",
+    420
+  ],
+  "tests/check_io_regression.py": [
+    "file",
+    "b4da8b863c6f3d585634928fff2bc33a6018533a11928599f105c8afcd732fab",
+    420
+  ],
+  "tests/check_trades.py": [
+    "file",
+    "dd2521c2e5272c045f2f41759177c6de5e857d51d5b1e37dcc25246df7a02bca",
+    420
+  ],
+  "tests/check_validate_day.py": [
+    "file",
+    "ea5ad9a6945181e426aba37e167d5627746b6560de880d23194a24c8d178260a",
+    420
+  ],
+  "tests/data": [
+    "dir",
+    493
+  ],
+  "tests/data/sample_instruments.csv": [
+    "file",
+    "d2a235ae3cb58ed25c9b0a629ad294b517bc6c2f1ae9db7670e81fbd56f2aefd",
+    420
+  ],
+  "tests/data/sample_orderlog.csv": [
+    "file",
+    "f8d790af8405055efc6ac3bfb7b914a3b85b408d2daefc1aad9e053307191959",
+    420
+  ],
+  "tests/stress_io.py": [
+    "file",
+    "aab0b6aefcb107e92b6890d9165a3abc9cdc00df0f434eabb5a93b1778776c2c",
+    420
+  ],
+  "tests/test_normalize.cpp": [
+    "file",
+    "6c0d0c603d5c5d9afcf4253f89e47b8f5107878d41b85cb8dcdf9c399457db4c",
+    420
+  ],
+  "tests/test_order_book.cpp": [
+    "file",
+    "f95f073508b9bfde0c89669012bbf4fe1f9aaad4247f8dea666c0c0fc532120e",
+    420
+  ],
+  "tests/test_orderlog_csv.cpp": [
+    "file",
+    "6e32fd12589899ce9594ab1737c973e2f8781209444fe39e38bc9e7515b6b6cd",
+    420
+  ]
+}

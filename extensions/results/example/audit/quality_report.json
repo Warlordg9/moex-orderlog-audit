@@ -1,0 +1,12 @@
+{
+  "schema_version":1,
+  "rules_version":"1.0",
+  "source":"demo",
+  "crossed_scope":"after_each_event; transaction_boundary_unknown",
+  "default_price_step":null,
+  "lines":13,"headers":1,"comments":1,"blank":0,"parsed":10,"parse_errors":1,
+  "parse_error_reasons":{"off_grid_price":1},
+  "flags":{"crossed_book":2,"duplicate_order":1,"overfill":1,"unknown_order":1},
+  "metadata":{"GAZP":{"board":"TQBR","date":"2026-10-28","price_step":"0.01","volume_unit":"source_units"},"SBER":{"board":"TQBR","date":"2026-10-28","price_step":"0.01","volume_unit":"source_units"}},
+  "instruments":{"GAZP":{"events":1,"pass":1,"repair":0,"quarantine":0,"reject":0,"crossed":0,"overfills":0},"SBER":{"events":9,"pass":6,"repair":1,"quarantine":1,"reject":1,"crossed":2,"overfills":1}}
+}

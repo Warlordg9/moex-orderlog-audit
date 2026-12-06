@@ -1,0 +1,15 @@
+{
+  "schema_version":1,
+  "contiguous_no":false,
+  "depth_every":1,
+  "buckets_per_side":5,
+  "bucket_ticks":5,
+  "sweep_qty":20,
+  "gap_rows":1,
+  "skipped_no":1,
+  "parse_errors":1,
+  "instruments":{
+    "GAZP":{"rows":1,"ofi_rows":0,"time_regressions":0,"input_breaks":0,"depth_samples":1,"depth_rows":1,"depth_cumulative_overflows":0,"state_rows":{"empty":0,"one_sided":1,"open":0,"locked":0,"crossed":0},"observed_state_ns":{"empty":0,"one_sided":0,"open":0,"locked":0,"crossed":0}},
+    "SBER":{"rows":9,"ofi_rows":0,"time_regressions":0,"input_breaks":0,"depth_samples":9,"depth_rows":14,"depth_cumulative_overflows":0,"state_rows":{"empty":1,"one_sided":4,"open":2,"locked":0,"crossed":2},"observed_state_ns":{"empty":0,"one_sided":1000000,"open":1000000,"locked":0,"crossed":0}}
+  }
+}
