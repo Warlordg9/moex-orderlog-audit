@@ -24,3 +24,6 @@ add_test(NAME Audit.TradePairs
 add_test(NAME Audit.ValidateDay
     COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_validate_day.py"
             ${CMAKE_CROSSCOMPILING_EMULATOR} $<TARGET_FILE:olv>)
+add_test(NAME CLI.OrderLifecycle
+    COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/check_lifecycle.py"
+            $<TARGET_FILE:olv> $<TARGET_FILE:olv_lifecycle> "${CMAKE_CURRENT_SOURCE_DIR}/data")

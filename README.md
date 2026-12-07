@@ -66,3 +66,28 @@ python3 scripts/verify_reference_day.py data/raw/SBER-2014-09-01.csv runs/sber
 Исходники библиотеки находятся в src/ и include/olv/, утилита и запись результатов — в app/, тесты и синтетические данные — в tests/. Валидация архива и независимая сверка написаны на Python со стандартной библиотекой.
 
 Проект продолжает совместную учебную работу над валидатором. Исходная реализация и история обсуждения сохранены в [первом pull request](https://github.com/Warlordg9/moex-orderlog-validator/pull/1).
+
+## Жизненный цикл заявки
+
+После прогона `olv` передайте полный `events.csv` за одну дату и режим торгов.
+Укажите новый выходной каталог. Оба отчёта публикуются одновременно.
+
+```sh
+./build/olv_lifecycle runs/demo/events.csv --out runs/demo_lifecycle
+```
+
+В `order_lifecycles.csv` каждая принятая постановка определяется тройкой
+`(seccode, order_no, start_no)`. Сначала идут закрытые заявки в порядке закрытия,
+затем открытые по номеру постановки. Например, у заявки SBER № 2 из учебного
+журнала начальный объём 5, исполнено 3, снято 2, время жизни 5 мс.
+В `lifecycle_diagnostics.csv` строка с исходом `repair`, `reject`, `quarantine` или
+`parse_error` содержит исходную строку, причину и номер постановки, если он известен.
+
+Для приёмки на SBER за 01.09.2014 выполните команды подготовки данных и
+`validate_day.py` из раздела «Сверка на данных биржи», затем запустите:
+
+```sh
+./build/olv_lifecycle runs/sber/events.csv --out runs/sber_lifecycle
+python3 scripts/verify_reference_day.py data/raw/SBER-2014-09-01.csv runs/sber \
+  --lifecycles runs/sber_lifecycle/order_lifecycles.csv
+```

@@ -28,6 +28,10 @@ target_link_libraries(olv PRIVATE olv_core)
 target_compile_options(olv PRIVATE -Wall -Wextra -Wpedantic)
 install(TARGETS olv RUNTIME DESTINATION bin)
 
+add_executable(olv_lifecycle app/order_lifecycle.cpp)
+target_compile_options(olv_lifecycle PRIVATE -Wall -Wextra -Wpedantic)
+install(TARGETS olv_lifecycle RUNTIME DESTINATION bin)
+
 include(FetchContent)
 
 # ---- Tests (GoogleTest) ----

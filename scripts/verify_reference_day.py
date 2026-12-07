@@ -116,13 +116,122 @@ class ReferenceBook:
         return "", ""
 
 
-def audit(raw_path, report_dir, manifest, refresh_iss):
+def time_ns(value):
+    """Convert the exchange clock in the pinned source to integer nanoseconds."""
+    precision = 3 if len(value) in (8, 9) else 6
+    clock, fraction = value[:-precision].zfill(6), value[-precision:]
+    hours, minutes, seconds = (int(clock[i:i + 2]) for i in (0, 2, 4))
+    return (hours * 3600 + minutes * 60 + seconds) * 10**9 + int(fraction) * 10**(9 - precision)
+
+
+class LifecycleOracle:
+    """Compare histories in closure order using only raw rows and model decisions."""
+
+    def __init__(self, rows):
+        self.rows = rows
+        self.active = {}
+        self.histories = 0
+        self.expected_fills = Counter()
+        self.actual_fills = Counter()
+
+    def compare(self, history, line, end_no="", end_time=""):
+        remaining = history["initial_volume"] - history["filled_volume"] - history["cancelled_volume"]
+        status = "open_at_end"
+        if end_no:
+            if history["cancelled_volume"]:
+                status = "partially_filled_then_cancelled" if history["filled_volume"] else "cancelled"
+            else:
+                status = "filled"
+        elapsed = int(end_time) - history["start_time_ns"] if end_no else None
+        expected = dict(history, end_no=end_no, end_time_ns=end_time, remaining_volume=remaining,
+                        status=status, lifetime_ns="" if elapsed is None or elapsed < 0 else elapsed,
+                        time_anomaly=int(elapsed is not None and elapsed < 0))
+        actual = next(self.rows, None)
+        key = tuple(history[k] for k in ("seccode", "order_no", "start_no"))
+        check(actual is not None, f"line {line}: missing lifecycle {key}")
+        for field, value in expected.items():
+            check(actual.get(field) == str(value),
+                  f"line {line}: lifecycle {key}, {field}: expected {value}, got {actual.get(field)}")
+        self.histories += 1
+        self.expected_fills[history["side"]] += history["filled_volume"]
+        self.actual_fills[actual["side"]] += int(actual["filled_volume"])
+        return actual
+
+    def apply(self, raw, outcome, applied, line):
+        key = raw["SECCODE"], raw["ORDERNO"]
+        action = raw["ACTION"]
+        if action == "1":
+            self.active[key] = (line, dict(seccode=key[0], order_no=key[1], start_no=raw["NO"],
+                                         start_time_ns=time_ns(raw["TIME"]), side=raw["BUYSELL"],
+                                         price_ticks=cents(raw["PRICE"]), initial_volume=applied,
+                                         filled_volume=0, cancelled_volume=0, repaired=int(outcome == "repair")))
+            return
+        _, history = self.active[key]
+        field = "filled_volume" if action == "2" else "cancelled_volume"
+        history[field] += applied
+        history["repaired"] |= int(outcome == "repair")
+        if history["initial_volume"] == history["filled_volume"] + history["cancelled_volume"]:
+            self.compare(history, line, raw["NO"], str(time_ns(raw["TIME"])))
+            del self.active[key]
+
+    def finish(self, model, seccode, last_quote):
+        check(set(self.active) == {(seccode, order) for order in model.orders},
+              "final live order keys differ from reference book")
+        levels = {"B": Counter(), "S": Counter()}
+        for key, (line, history) in sorted(self.active.items(), key=lambda item: int(item[1][1]["start_no"])):
+            side, price, remaining = model.orders[key[1]]
+            actual = self.compare(history, line)
+            check((history["side"], history["price_ticks"],
+                   history["initial_volume"] - history["filled_volume"]) == (side, price, remaining),
+                  f"line {line}: final order differs from reference book")
+            if int(actual["price_ticks"]):
+                levels[actual["side"]][int(actual["price_ticks"])] += int(actual["remaining_volume"])
+        observed_top = ()
+        for side, best in (("B", max), ("S", min)):
+            book = levels[side]
+            price = best(book) if book else None
+            quote = (str(price), str(book[price])) if price is not None else ("", "")
+            observed_top += quote
+            check(quote == model.top(side), f"final {side} differs from reference top of book")
+        check(observed_top == last_quote, "open lifecycle levels differ from last exported quote")
+        check(next(self.rows, None) is None, "unexpected extra lifecycle row")
+        check(self.expected_fills == self.actual_fills, "aggregate filled volumes differ by side")
+        return {"histories_checked": self.histories, "open_orders_checked": len(self.active),
+                "filled_by_side": dict(self.actual_fills)}
+
+
+def check_diagnostics(path, quality):
+    expected = Counter()
+    for ticker, counts in quality["instruments"].items():
+        for outcome in ("repair", "quarantine", "reject"):
+            if counts[outcome]:
+                expected[ticker, outcome] = counts[outcome]
+    if quality["parse_errors"]:
+        expected["", "parse_error"] = quality["parse_errors"]
+    observed = Counter()
+    with path.open(newline="") as stream:
+        for row in csv.DictReader(stream):
+            outcome = row["outcome"]
+            key = ("" if outcome == "parse_error" else row["seccode"], outcome)
+            observed[key] += 1
+            check(observed[key] <= expected[key], f"line {row['line']}: excess diagnostic {key}")
+    check(observed == expected, f"missing diagnostics: {expected - observed}")
+    return sum(observed.values())
+
+
+def audit(raw_path, report_dir, manifest, refresh_iss, lifecycle=None):
     session, iss = manifest["session"], manifest["iss"]
     verify(raw_path, session["csv_sha256"])
     trades, bars = {}, {}
     actions, outcomes = Counter(), Counter()
     quality = json.loads((report_dir / "quality_report.json").read_text())
     model = ReferenceBook()
+    if lifecycle:
+        required_manifest = {"sha256": session["csv_sha256"], "data_rows": session["records"]}
+        check(quality["input_manifest"] == required_manifest, "invalid audit input manifest")
+        expected_meta = {"date": session["date"], "board": session["board"],
+                         "price_step": session["price_step_rub"], "volume_unit": session["volume_unit"]}
+        check(quality["metadata"] == {session["seccode"]: expected_meta}, "invalid audit metadata")
     with raw_path.open(newline="") as raw_file, (report_dir / "events.csv").open(newline="") as out, \
             (report_dir / "best_quotes.csv").open(newline="") as quote_file:
         source, events, quotes = map(csv.DictReader, (raw_file, out, quote_file))
@@ -134,7 +243,10 @@ def audit(raw_path, report_dir, manifest, refresh_iss):
                   f"event identity mismatch at {line}")
             outcome, applied = model.apply(raw)
             check(outcome == event["outcome"] and applied == int(event["applied_volume"]),
-                  f"wrong outcome or applied volume at {line}")
+                  f"line {line}, NO {raw['NO']}: expected {outcome}/{applied}, "
+                  f"got {event['outcome']}/{event['applied_volume']}")
+            if lifecycle:
+                lifecycle.apply(raw, outcome, applied, line)
             actual_quote = tuple(quote[k] for k in ("bid_ticks", "bid_volume", "ask_ticks", "ask_volume"))
             check(quote["line"] == event["line"] and quote["no"] == raw["NO"] and
                   quote["seccode"] == raw["SECCODE"] and
@@ -179,7 +291,7 @@ def audit(raw_path, report_dir, manifest, refresh_iss):
     book = validate_opening_quotes(report_dir / "best_quotes.csv")
     volume = sum(b[4] for b in bars.values())
     amount = sum(b[5] for b in bars.values())
-    return {"raw_events":sum(actions.values()), "fill_legs":actions["2"],
+    result = {"raw_events":sum(actions.values()), "fill_legs":actions["2"],
             "unique_trades":len(trades), "volume_shares":volume, "value_rub":rub(amount),
             "open":rub(bars[keys[0]][0]), "high":rub(max(b[1] for b in bars.values())),
             "low":rub(min(b[2] for b in bars.values())), "close":rub(bars[keys[-1]][3]),
@@ -189,6 +301,11 @@ def audit(raw_path, report_dir, manifest, refresh_iss):
                                         "value_rub":rub(cents(iss["daily"]["value_rub"]) - amount)},
             "opening_quotes_checked_by_hand":book, "quotes_checked":sum(actions.values()),
             "outcomes":dict(outcomes)}
+    if lifecycle:
+        check(outcomes == {"pass": 2_510_527, "repair": 690}, "unexpected pinned-day outcomes")
+        result["lifecycle"] = lifecycle.finish(model, session["seccode"], actual_quote)
+        result["source_sha256"] = session["csv_sha256"]
+    return result
 
 
 def validate_opening_quotes(path):
@@ -212,8 +329,18 @@ def main():
     parser.add_argument("raw", type=Path)
     parser.add_argument("report", type=Path)
     parser.add_argument("--refresh-iss", action="store_true", help="compare all minute bars to the live ISS archive")
+    parser.add_argument("--lifecycles", type=Path, help="compare order_lifecycles.csv")
     args = parser.parse_args()
-    result = audit(args.raw, args.report, json.loads(MANIFEST.read_text()), args.refresh_iss)
+    manifest = json.loads(MANIFEST.read_text())
+    if args.lifecycles:
+        quality = json.loads((args.report / "quality_report.json").read_text())
+        count = check_diagnostics(args.lifecycles.with_name("lifecycle_diagnostics.csv"), quality)
+        with args.lifecycles.open(newline="") as stream:
+            result = audit(args.raw, args.report, manifest, args.refresh_iss,
+                           LifecycleOracle(csv.DictReader(stream)))
+        result["lifecycle"]["diagnostics_checked"] = count
+    else:
+        result = audit(args.raw, args.report, manifest, args.refresh_iss)
     print(json.dumps(result, indent=2, sort_keys=True))
 
 
